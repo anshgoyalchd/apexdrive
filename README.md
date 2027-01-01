@@ -1,5 +1,9 @@
 # Apex Drive
 
+<a href="https://apexdrive.anshgoyal.tech"><img src="docs/play-now.svg" alt="Play Now" width="166" height="46"></a>&nbsp;&nbsp;<a href="https://github.com/anshgoyalchd/apexdrive/raw/refs/heads/main/docs/APEX_DRIVE_Compact_Stereo_1080p.mp4"><img src="docs/trailer.svg" alt="Official Trailer" width="218" height="46"></a>
+
+The [official trailer](https://github.com/anshgoyalchd/apexdrive/raw/refs/heads/main/docs/APEX_DRIVE_Compact_Stereo_1080p.mp4) runs 67 seconds and features both maps. **1080p · Stereo · MP4 · 18.14 MB**
+
 Ride a motorcycle through Chandigarh University or take a five-speed car out into an endless city. Apex Drive runs in a WebGL 2 browser. You can play both maps offline after building the game.
 
 | Campus · approaching the Tuck Shops | City · free roam |
