@@ -1,0 +1,14 @@
+node_modules/
+game.js
+/Apex Drive.html
+.survey/
+reports/
+__pycache__/
+*.py[cod]
+coverage/
+*.log
+.env*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

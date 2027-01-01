@@ -1,0 +1,707 @@
+{
+  "report": {
+    "buildings": 76,
+    "roadSegments": 122,
+    "pathSegments": 19,
+    "heightTags": 0,
+    "levelsTags": 6,
+    "estimated": 70,
+    "triangles": 5835
+  },
+  "campusBounds": [
+    -529.9310359069451,
+    -609.3211520002188,
+    712.0490967292162,
+    703.1193839996656
+  ],
+  "origin": [
+    76.573,
+    30.769
+  ],
+  "buildings": [
+    {
+      "name": null,
+      "id": "relation/22789701",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 502.943,
+      "z": -157.401
+    },
+    {
+      "name": null,
+      "id": "relation/22789702",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": -261.35,
+      "z": -225.863
+    },
+    {
+      "name": "A1",
+      "id": "way/441673347",
+      "kind": "building",
+      "height": 32.5,
+      "method": "OSM building:levels × 3.25 m",
+      "x": 513.56,
+      "z": -303.314
+    },
+    {
+      "name": "B1 Academic Block",
+      "id": "way/1203031403",
+      "kind": "building",
+      "height": 19.5,
+      "method": "OSM building:levels × 3.25 m",
+      "x": 271.374,
+      "z": -87.408
+    },
+    {
+      "name": "D3",
+      "id": "way/1203185692",
+      "kind": "building",
+      "height": 19.5,
+      "method": "OSM building:levels × 3.25 m",
+      "x": -232.425,
+      "z": -201.055
+    },
+    {
+      "name": "D2",
+      "id": "way/1203185693",
+      "kind": "building",
+      "height": 16.25,
+      "method": "OSM building:levels × 3.25 m",
+      "x": -228.733,
+      "z": -265.654
+    },
+    {
+      "name": "D5",
+      "id": "way/1203185694",
+      "kind": "building",
+      "height": 13,
+      "method": "OSM building:levels × 3.25 m",
+      "x": -308.204,
+      "z": -212.432
+    },
+    {
+      "name": "D4",
+      "id": "way/1203185695",
+      "kind": "building",
+      "height": 13,
+      "method": "OSM building:levels × 3.25 m",
+      "x": -262.909,
+      "z": -155.692
+    },
+    {
+      "name": "D6 (Star Library)",
+      "id": "way/1216904611",
+      "kind": "building",
+      "height": 12,
+      "method": "Estimated placeholder",
+      "x": -338.86,
+      "z": -280.448
+    },
+    {
+      "name": "food shop",
+      "id": "way/1216904614",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 430.254,
+      "z": -262.548
+    },
+    {
+      "name": null,
+      "id": "way/1216904615",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 464.038,
+      "z": -255.045
+    },
+    {
+      "name": null,
+      "id": "way/1216904618",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 538.793,
+      "z": -218.955
+    },
+    {
+      "name": "B3 Academic block",
+      "id": "way/1216904620",
+      "kind": "building",
+      "height": 12,
+      "method": "Estimated placeholder",
+      "x": 278.414,
+      "z": 27.307
+    },
+    {
+      "name": "B2 Academic Block",
+      "id": "way/1216904621",
+      "kind": "building",
+      "height": 12,
+      "method": "Estimated placeholder",
+      "x": 274.76,
+      "z": -10.603
+    },
+    {
+      "name": "C3 Acadamic Block",
+      "id": "way/1216904627",
+      "kind": "building",
+      "height": 12,
+      "method": "Estimated placeholder",
+      "x": 170.186,
+      "z": 200.059
+    },
+    {
+      "name": null,
+      "id": "way/1216904628",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 169.047,
+      "z": 275.1
+    },
+    {
+      "name": "A3 Academic Block",
+      "id": "way/1216904629",
+      "kind": "building",
+      "height": 12,
+      "method": "Estimated placeholder",
+      "x": 546.273,
+      "z": 6.412
+    },
+    {
+      "name": "A2",
+      "id": "way/1216904630",
+      "kind": "building",
+      "height": 12,
+      "method": "Estimated placeholder",
+      "x": 616.37,
+      "z": -77.373
+    },
+    {
+      "name": "C2 Academic Block",
+      "id": "way/1216991245",
+      "kind": "building",
+      "height": 12,
+      "method": "Estimated placeholder",
+      "x": 308.309,
+      "z": 314.396
+    },
+    {
+      "name": "NC 5 (Boys hostel)",
+      "id": "way/1216997335",
+      "kind": "building",
+      "height": 13,
+      "method": "Estimated placeholder",
+      "x": 71.403,
+      "z": 554.29
+    },
+    {
+      "name": null,
+      "id": "way/1216997336",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 149.061,
+      "z": 556.216
+    },
+    {
+      "name": "NC 1 (Boys hostel)",
+      "id": "way/1216997337",
+      "kind": "building",
+      "height": 13,
+      "method": "Estimated placeholder",
+      "x": 226.509,
+      "z": 555.019
+    },
+    {
+      "name": "NC 6 (Boys hostel)",
+      "id": "way/1216997338",
+      "kind": "building",
+      "height": 13,
+      "method": "Estimated placeholder",
+      "x": 65.272,
+      "z": 490.359
+    },
+    {
+      "name": "NC 4 (Boys hostel)",
+      "id": "way/1216997339",
+      "kind": "building",
+      "height": 13,
+      "method": "Estimated placeholder",
+      "x": 139.879,
+      "z": 492.975
+    },
+    {
+      "name": "NC 2 (Boys hostel)",
+      "id": "way/1216997340",
+      "kind": "building",
+      "height": 13,
+      "method": "Estimated placeholder",
+      "x": 213.252,
+      "z": 503.756
+    },
+    {
+      "name": "Zakir C (Boys Hostel)",
+      "id": "way/1216997341",
+      "kind": "building",
+      "height": 13,
+      "method": "Estimated placeholder",
+      "x": -16.638,
+      "z": 618.043
+    },
+    {
+      "name": "Zakir A (Boys Hostel)",
+      "id": "way/1216997342",
+      "kind": "building",
+      "height": 13,
+      "method": "Estimated placeholder",
+      "x": -31.368,
+      "z": 537.809
+    },
+    {
+      "name": "Zakir D (Boys Hostel)",
+      "id": "way/1216997343",
+      "kind": "building",
+      "height": 13,
+      "method": "Estimated placeholder",
+      "x": -84.851,
+      "z": 612.093
+    },
+    {
+      "name": "Zakir B (Boys Hostel)",
+      "id": "way/1216997344",
+      "kind": "building",
+      "height": 13,
+      "method": "Estimated placeholder",
+      "x": -126.832,
+      "z": 531.514
+    },
+    {
+      "name": null,
+      "id": "way/1216997345",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 253.597,
+      "z": 359.58
+    },
+    {
+      "name": null,
+      "id": "way/1216997346",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 307.535,
+      "z": 390.132
+    },
+    {
+      "name": null,
+      "id": "way/1216997348",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 42.756,
+      "z": -120.342
+    },
+    {
+      "name": null,
+      "id": "way/1216997349",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 0.407,
+      "z": -122.474
+    },
+    {
+      "name": null,
+      "id": "way/1216997350",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 46.596,
+      "z": -192.645
+    },
+    {
+      "name": null,
+      "id": "way/1216997351",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 3.946,
+      "z": -194.721
+    },
+    {
+      "name": "B5 (DACA)",
+      "id": "way/1216997352",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": -84.502,
+      "z": -124.189
+    },
+    {
+      "name": "Shivalik Hostel",
+      "id": "way/1216997353",
+      "kind": "building",
+      "height": 13,
+      "method": "Estimated placeholder",
+      "x": -396.403,
+      "z": -224.343
+    },
+    {
+      "name": "D7",
+      "id": "way/1216997354",
+      "kind": "building",
+      "height": 12,
+      "method": "Estimated placeholder",
+      "x": -312.222,
+      "z": -346.623
+    },
+    {
+      "name": null,
+      "id": "way/1585848203",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": -623.319,
+      "z": -218.438
+    },
+    {
+      "name": null,
+      "id": "way/1585848204",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": -614.271,
+      "z": -175.468
+    },
+    {
+      "name": null,
+      "id": "way/1585848205",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": -645.735,
+      "z": -172.68
+    },
+    {
+      "name": null,
+      "id": "way/1585848207",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": -628.216,
+      "z": -357.771
+    },
+    {
+      "name": null,
+      "id": "way/1585848208",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": -629.254,
+      "z": -257.383
+    },
+    {
+      "name": null,
+      "id": "way/1590616650",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": -700.456,
+      "z": -384.805
+    },
+    {
+      "name": null,
+      "id": "way/1590616651",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 455.888,
+      "z": 30.223
+    },
+    {
+      "name": null,
+      "id": "way/1590616654",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 603.553,
+      "z": 27.574
+    },
+    {
+      "name": null,
+      "id": "way/1590616655",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 583.447,
+      "z": -19.615
+    },
+    {
+      "name": null,
+      "id": "way/1590616656",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 602.023,
+      "z": -17.461
+    },
+    {
+      "name": null,
+      "id": "way/1590616657",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 661.995,
+      "z": -51.118
+    },
+    {
+      "name": null,
+      "id": "way/1590616661",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 435.079,
+      "z": -254.85
+    },
+    {
+      "name": null,
+      "id": "way/1590616662",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 446.266,
+      "z": -254.149
+    },
+    {
+      "name": null,
+      "id": "way/1590616663",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 457.127,
+      "z": -252.863
+    },
+    {
+      "name": null,
+      "id": "way/1590616668",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 380.726,
+      "z": -365.575
+    },
+    {
+      "name": null,
+      "id": "way/1590616669",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 376.986,
+      "z": -238.481
+    },
+    {
+      "name": null,
+      "id": "way/1590616670",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 375.255,
+      "z": -253.331
+    },
+    {
+      "name": null,
+      "id": "way/1590616671",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 382.888,
+      "z": -281.807
+    },
+    {
+      "name": null,
+      "id": "way/1590616672",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 380.836,
+      "z": -297.391
+    },
+    {
+      "name": null,
+      "id": "way/1590616673",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 381.735,
+      "z": -314.646
+    },
+    {
+      "name": null,
+      "id": "way/1590616674",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 361.725,
+      "z": -297.213
+    },
+    {
+      "name": null,
+      "id": "way/1590616675",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 405.638,
+      "z": -274.482
+    },
+    {
+      "name": "C1 Acadamic Block",
+      "id": "way/1590616683",
+      "kind": "building",
+      "height": 12,
+      "method": "Estimated placeholder",
+      "x": 307.3,
+      "z": 227.249
+    },
+    {
+      "name": null,
+      "id": "way/1590616687",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": -251.57,
+      "z": -219.495
+    },
+    {
+      "name": "Workshops",
+      "id": "way/1590616688",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 201.009,
+      "z": 106.895
+    },
+    {
+      "name": "B4 Academic Block",
+      "id": "way/1590616690",
+      "kind": "building",
+      "height": 12,
+      "method": "Estimated placeholder",
+      "x": 160.42,
+      "z": 18.641
+    },
+    {
+      "name": null,
+      "id": "way/1590616691",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": 86.114,
+      "z": -33.752
+    },
+    {
+      "name": null,
+      "id": "way/1590616706",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": -330.701,
+      "z": -439.87
+    },
+    {
+      "name": null,
+      "id": "way/1590616710",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": -200.177,
+      "z": -490.142
+    },
+    {
+      "name": null,
+      "id": "way/1590616711",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": -283.837,
+      "z": -558.231
+    },
+    {
+      "name": null,
+      "id": "way/1590616713",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": -336.842,
+      "z": -491.4
+    },
+    {
+      "name": null,
+      "id": "way/1590616715",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": -264.334,
+      "z": -434.131
+    },
+    {
+      "name": null,
+      "id": "way/1590616716",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": -259.007,
+      "z": -385.891
+    },
+    {
+      "name": null,
+      "id": "way/1590616717",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": -291.528,
+      "z": -119.09
+    },
+    {
+      "name": null,
+      "id": "way/1590616722",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": -491.886,
+      "z": 83.262
+    },
+    {
+      "name": null,
+      "id": "way/1590616723",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": -484.918,
+      "z": 18.93
+    },
+    {
+      "name": null,
+      "id": "way/1590616724",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": -484.468,
+      "z": -61.399
+    },
+    {
+      "name": "Store Area",
+      "id": "way/1590616726",
+      "kind": "building",
+      "height": 8,
+      "method": "Estimated placeholder",
+      "x": -267.213,
+      "z": 71.545
+    }
+  ]
+}

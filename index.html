@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <title>Apex Drive — Free Roam</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Street driving game"></canvas>
+<div id="vignette"></div>
+<section id="hud">
+  <header>
+    <div class="logo"><svg viewBox="0 0 54 32"><path d="M0 30 16 2h8L8 30zm13 0L29 2h8L21 30zm13 0L42 2h10L36 30z"/></svg>APEX<span>DRIVE</span></div>
+    <div class="meta"><b id="mode">FREE ROAM</b><i></i><span id="distance">0.00 KM</span></div>
+    <button class="switchMap" id="mapRide"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg><span>University · Ride bike</span></button>
+    <div id="damage" hidden><strong id="condition"></strong><button id="inspect" title="Inspect damage (V)">INSPECT</button><span id="repair">R · REPAIR</span></div>
+  </header>
+  <nav>
+    <button id="sound" title="Toggle sound (M)" aria-label="Toggle sound"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="waves" d="M16 9q3 3 0 6M19 6q6 6 0 12"/><path class="mute" d="m17 10 5 5m-5 0 5-5"/></svg></button>
+    <button id="camera" title="Change camera (C)" aria-label="Change camera"><svg viewBox="0 0 24 24"><path d="M5 7h2l2-3h6l2 3h2q3 0 3 3v7q0 3-3 3H5q-3 0-3-3v-7q0-3 3-3z"/><circle cx="12" cy="13" r="4"/></svg></button>
+    <button id="pause" title="Pause and settings (Esc)" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button>
+  </nav>
+  <div id="challenge" hidden></div>
+  <div id="rear" hidden>REAR CAMERA</div>
+  <div id="mapbox">
+    <canvas id="map" width="480" height="480"></canvas>
+    <div class="location"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span id="street">Sunset Blvd</span></div>
+  </div>
+  <div id="tach">
+    <canvas id="dial" width="600" height="500"></canvas>
+    <div class="readout"><div id="speed">000</div><small>KM/H</small></div>
+    <div id="gear">N</div>
+    <div id="shiftCue">5 MT</div>
+    <div id="revs">900 RPM</div>
+    <div id="clutchGauge" class="manual"><span>CLUTCH</span><div><i></i></div></div>
+  </div>
+  <div id="tips">
+    <span class="manual" id="first"><kbd>SHIFT + 1</kbd>First gear</span>
+    <span class="manual" id="launch" hidden><kbd>W</kbd>Give gas and release clutch</span>
+    <span class="auto"><kbd>W A S D</kbd>Drive</span>
+    <span class="manual" id="gas"><kbd>W</kbd>Gas</span>
+    <span><kbd>S</kbd>Brake</span><span><kbd>ESC</kbd>Controls</span>
+    <span id="touchTip" class="manual touchHelp">Hold CLUTCH and tap 1</span>
+  </div>
+  <button id="starter" data-key="KeyI" hidden>Engine stalled · <span>Hold Shift + I to restart</span><span class="touchHelp">Hold clutch and tap to restart</span></button>
+  <div id="drift" hidden>DRIFT <strong id="angle"></strong><span id="sweep" hidden>TURN <strong id="rotation"></strong></span></div>
+  <div id="shifter" hidden>
+    <button data-key="Digit1">1</button><button data-key="Digit3">3</button><button data-key="Digit5">5</button>
+    <button data-key="KeyN">N</button>
+    <button data-key="Digit2">2</button><button data-key="Digit4">4</button><button data-key="KeyB">R</button>
+  </div>
+  <div id="touch">
+    <button data-key="ArrowLeft" aria-label="Left">‹</button><button data-key="ArrowRight" aria-label="Right">›</button>
+    <button class="manual" data-key="KeyX">CLUTCH</button>
+    <button data-key="Space">DRIFT</button><button data-key="ArrowDown">BRAKE</button><button data-key="ArrowUp">GAS</button>
+  </div>
+  <output id="toast"></output>
+</section>
+<div id="flash"></div>
+<section id="wreck" hidden role="dialog" aria-label="Car destroyed">
+  <div class="totalled"><div class="eyebrow">APEX DRIVE   /   100% DAMAGE</div>
+    <h1>Wrecked</h1>
+    <button id="restart">Restart now <kbd>R</kbd></button>
+    <div id="count">Restarting in <strong id="seconds">10</strong>s</div>
+    <div class="track" id="timerBar"></div>
+  </div>
+</section>
+<div id="monitor" hidden aria-label="Performance statistics"><div id="renderStats"></div><section id="hardwareStats" hidden></section></div>
+<div id="overlay" aria-modal="true" hidden role="dialog" aria-labelledby="heading">
+  <div class="menu">
+    <section class="session">
+      <div class="menuBrand"><svg viewBox="0 0 54 32"><path d="M0 30 16 2h8L8 30zm13 0L29 2h8L21 30zm13 0L42 2h10L36 30z"/></svg>APEX DRIVE</div>
+      <div class="sessionTitle"><h1 id="heading">Paused</h1><span id="worldTitle"></span></div>
+      <div id="stats"></div><div id="best"></div>
+      <button id="resume"><svg viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor"/></svg>Resume <kbd>Esc</kbd></button>
+      <div class="sections" role="group" aria-label="Pause menu">
+        <button data-panel="destinations" aria-controls="destinations"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg>Campus map</button>
+        <button data-panel="controls" aria-controls="controls"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h1m4 0h1m4 0h1M6 12h1m4 0h1m4 0h1M9 15h6"/></svg>Controls</button>
+        <button data-panel="options" aria-controls="options"><svg viewBox="0 0 24 24"><path d="M4 7h3m5 0h8M4 17h8m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>Settings</button>
+      </div>
+      <div class="quickActions">
+        <button id="sprint">Start checkpoint sprint</button>
+        <button id="reset">Repair and reset car</button>
+        <button id="switchWorld">University · Ride bike <span>↗</span></button>
+      </div>
+    </section>
+    <section class="guide" id="destinations" hidden></section>
+    <section class="guide" id="options" hidden>
+      <div class="guideHead"><h2>Settings</h2></div>
+      <div class="settings">
+        <h3>Driving &amp; audio</h3>
+        <button id="transmission">Transmission <b>5-speed auto</b></button>
+        <button id="damageToggle" role="switch" aria-checked="true">Car damage <b>On</b></button>
+        <label class="volume">Volume <input id="volume" type="range" min="0" max="100" step="1"><b id="volumeValue"></b></label>
+        <h3>Display</h3>
+        <button id="quality">Graphics &amp; weather <b>Medium</b></button>
+        <button id="resourceToggle" role="switch" aria-checked="false"><span>Performance monitor <kbd>F3</kbd></span><b>Off</b></button>
+        <label class="detailChoice">Monitor detail
+          <select id="monitorDetail"><option value="standard">Game only</option><option value="hardware">Game + hardware</option></select>
+        </label>
+        <small id="hardwareNote" hidden></small>
+        <button id="fullscreen">Toggle fullscreen</button>
+      </div>
+    </section>
+    <section class="guide" id="controls" hidden>
+      <div class="guideHead"><h2>Controls</h2><small>Press a key or tap a tile</small></div>
+      <div id="topics"></div>
+      <div id="keyTiles"></div>
+      <div id="demo">
+        <div id="demoKeys"></div>
+        <div><div id="demoTitle"></div><div id="demoText"></div></div>
+      </div>
+    </section>
+  </div>
+</div>
+<div id="loading"><div class="logo">APEX<span>DRIVE</span></div><div id="message">Loading campus…</div></div>
+<dialog id="graphicsFailure" class="tuning" aria-labelledby="graphicsTitle">
+  <strong id="graphicsTitle">Graphics interrupted</strong>
+  <p></p><button>Restart on Low</button>
+</dialog>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+[
+  {
+    "id": 2,
+    "block": "South campus aerial",
+    "confidence": "approximate",
+    "pose": [
+      -123.1,
+      53.6,
+      -315.95,
+      -53.3,
+      8.48,
+      0
+    ],
+    "evidence": "Estimated from the D8 corners and checked against the D1–D2 corner, parking and divided drive. The control points disagree by several metres. White residences behind Legal Studies are visible on the rear face."
+  },
+  {
+    "id": 17,
+    "block": "B4",
+    "confidence": "approximate",
+    "pose": [
+      139.34,
+      1.7,
+      47.26,
+      44.51,
+      0.59,
+      0
+    ],
+    "evidence": "Portico with paired white columns on sandstone bases and the line of sculpture plinths across the street agree with the left face of station 16."
+  },
+  {
+    "id": 18,
+    "block": "B5 · University Institute of Legal Studies",
+    "confidence": "approximate",
+    "pose": [
+      -75.68,
+      1.7,
+      -80.87,
+      56.71,
+      0.25,
+      0
+    ],
+    "sources": ["https://www.cuchd.in/uils/legal-studies/bcom-llb-activities.php","https://iviewd.com/cu2/?startscene=2"],
+    "evidence": "The sign names Legal Studies. CU records a law event in B5 room 401. The curved wing and window bands match the rear and left faces of aerial 2. The position of the entrance within the mapped footprint is estimated."
+  },
+  {
+    "id": 19,
+    "block": "D6 · Star Library",
+    "confidence": "approximate",
+    "pose": [
+      -293.89,
+      1.7,
+      -268.02,
+      -75.23,
+      2.72,
+      0
+    ],
+    "evidence": "Triangular beam soffit, circular columns and brick screens, D7 wings to the right and hostel parking to the left."
+  },
+  {
+    "id": 20,
+    "block": "D6 · Ground-floor dining atrium",
+    "anchor": [-339,-280],
+    "confidence": "interior",
+    "evidence": "The triangular light well, exposed brick, granite steps, food counters and open views to the lawn match D6’s dining level. The library is on the upper floors. The map marks the courtyard, not a measured camera.",
+    "sources": ["https://awards.architecturehunter.com/aha-winner/chandigarh-university-d-6/","https://iviewd.com/cu2/?startscene=19"]
+  },
+  {
+    "id": 23,
+    "block": "D1 / D7 / D8 junction",
+    "confidence": "approximate",
+    "pose": [
+      -195.58,
+      1.7,
+      -324.59,
+      0.03,
+      0.01,
+      0
+    ],
+    "evidence": "D1 and D7 signs on the left face. Blue trophy banner, broad steps and vertical fins on the front match aerial 2. D1 occupies the northeast frontage of the OSM D2 footprint. D8 depth is an estimate."
+  },
+  {
+    "id": 40,
+    "block": "D4 / D3 approach",
+    "confidence": "approximate",
+    "pose": [
+      -190.5,
+      1.7,
+      -82.4,
+      -56,
+      0,
+      0
+    ],
+    "evidence": "D4 and D3 signs visible in order along the tree-lined parking approach, with motorcycle parking to the right, low wall to the left and shop signs behind."
+  },
+  {
+    "id": 60,
+    "block": "University Institute of Computing",
+    "confidence": "interior",
+    "sources": ["https://iviewd.com/cu2/?startscene=60","https://www.cuchd.in/uic/computing/activities.php"],
+    "evidence": "The lettering identifies Computing and the opposite sign reads Level 1. The tour calls this the South Block lobby. CU also lists computing activities in E1 on North Campus. The current department address does not identify this earlier room."
+  }
+]

@@ -1,0 +1,159 @@
+[
+  {
+    "id": 13,
+    "block": "D6 · Guest house, upper floors",
+    "confidence": "interior",
+    "anchor": [-342,-267],
+    "sources": ["https://awards.architecturehunter.com/aha-winner/chandigarh-university-d-6/"],
+    "evidence": "The glazed corner looks onto a planted terrace between exposed brick walls. The D6 architectural description puts guest accommodation on the upper floors. The view is consistent with that building, though the particular wing is uncertain."
+  },
+  {
+    "id": 16,
+    "block": "B3 · Department of Students’ Welfare",
+    "confidence": "approximate",
+    "evidence": "The DSW canopy, white return wing, red B4 across the lane and direction board by the fruit shop locate this junction. Camera position estimated from the stairs and west corner of B3.",
+    "pose": [
+      233.81,
+      1.65,
+      53.94,
+      12.46,
+      -0.75,
+      0
+    ]
+  },
+  {
+    "id": 22,
+    "block": "B3 · Department of Students’ Welfare",
+    "confidence": "interior",
+    "evidence": "CU identifies the DSW student information desk in B3. The trophy case faces glazed doors opening to the road and the workshop row, consistent with the B3 steps in 16. The marker identifies the front office area.",
+    "sources": ["https://www.cuchd.in/dsaa/students-welfare.php","https://iviewd.com/cu2/?startscene=16"],
+    "anchor": [
+      236,
+      34
+    ]
+  },
+  {
+    "id": 24,
+    "block": "Aircraft hangar",
+    "confidence": "interior",
+    "sources": ["https://www.cuchd.in/engineering/be-aerospace.php","https://www.youtube.com/watch?v=1oDJ_FPS5Yw"],
+    "evidence": "The aerodynamics and aircraft instruments lab signs and the light aircraft identify the aerospace hangar. A campus video mentions Block 4 nearby without a letter or a map pin. This does not establish a specific workshop footprint."
+  },
+  {
+    "id": 30,
+    "block": "Basketball courts between B3 and C1",
+    "confidence": "approximate",
+    "evidence": "The water tower and the north end of C1 locate the court beside the C-block approach. The blue mobile goals face one another along the short dimension of the sports lot. The OSM baseball label disagrees with this view.",
+    "pose": [
+      290.46,
+      1.6,
+      126.74,
+      -75.38,
+      -1.59,
+      -0.16
+    ]
+  },
+  {
+    "id": 34,
+    "block": "B4 · Kalpana Chawla Centre for Research in Space Science",
+    "confidence": "interior",
+    "anchor": [160,19],
+    "sources": ["https://ieeeday.org/venue/bldg-block-b4-kalpana-chawla-centre-chandigarh-university-gauran-chandigarh-university-gauran-mohali-punjab-india-141003/"],
+    "evidence": "Ground-station equipment, model rockets and satellite tracking displays identify the lab. The IEEE venue listing places the centre in B4. Its exact room is unknown."
+  },
+  {
+    "id": 39,
+    "block": "D blocks · Auditorium passage",
+    "confidence": "approximate",
+    "pose": [-269,1.7,-232,-55,0,0],
+    "sources": ["https://iviewd.com/cu2/?startscene=39","https://iviewd.com/cu2/?startscene=19","https://www.openstreetmap.org/way/1590616687","https://www.openstreetmap.org/relation/22789702"],
+    "evidence": "The round brick stair tower behind the notice board and the triangular D6 canopy ahead constrain the crossing in the covered arcade. Both side views follow the colonnade. The camera position and heading are estimated."
+  },
+  {
+    "id": 44,
+    "block": "Block 5 auditorium",
+    "confidence": "interior",
+    "sources": ["https://www.linkedin.com/posts/chandigarh-university_students-annual-convocation-activity-6631138929628274688-_cKC","https://eepmoefcc.nic.in/WriteReadData/LINKS/46ce20e6-dffb-4c28-a5de-de85a47001ef.pdf#page=17"],
+    "evidence": "CU used the name Block 5 auditorium in 2020. The flat floor and illuminated vertical panels differ from the tiered D1 auditorium photographed in 2023. The number 5 alone cannot identify the present building code."
+  },
+  {
+    "id": 46,
+    "block": "B2 · The Corner Café",
+    "confidence": "interior",
+    "evidence": "The Corner Café sign on the left face of 15 locates its doors at the east end of the B2 north wall. CU Navigator also places a Block 2 cafeteria near this corner. The marker indicates the entrance.",
+    "sources": ["https://iviewd.com/cu2/?startscene=15","https://github.com/vatsalkul/CU-Navigator/blob/master/CU%20Navigator/cuData.json"],
+    "anchor": [
+      315,
+      -23
+    ]
+  },
+  {
+    "id": 48,
+    "block": "B4 · DST lobby",
+    "confidence": "interior",
+    "evidence": "The double-height innovation lobby has paired glass doors and a sandstone parapet visible through them. The corresponding exterior is the DST portico at 17. The marker is just inside the doors.",
+    "sources": ["https://iviewd.com/cu2/?startscene=17","https://iviewd.com/cu2/?startscene=16"],
+    "anchor": [
+      161,
+      28
+    ]
+  },
+  {
+    "id": 52,
+    "block": "NC courtyard · between NC4 and NC5",
+    "confidence": "approximate",
+    "evidence": "The outline of the sky in the upward view matches the staggered NC4 wing, the angled NC5 end and the neighbouring rectilinear towers. The red terrace and stepped lawn occupy the gap between them. The camera and roof heights are estimated from 19 roof-edge observations.",
+    "sources": ["https://www.openstreetmap.org/way/1216997339","https://www.openstreetmap.org/way/1216997335","https://www.hizbu.com/posts/cu-nc-hostels/"],
+    "pose": [117.5,1.64,523.11,63.11,0,0]
+  },
+  {
+    "id": 62,
+    "block": "Patent wall",
+    "confidence": "interior",
+    "sources": ["https://iviewd.com/cu2/?startscene=62"],
+    "evidence": "The framed notice opposite the patents identifies Project Lab 2. Neither the room notice nor the corridor doors give a unique block code. A patent exhibit alone does not establish that this is the research office."
+  },
+  {
+    "id": 63,
+    "block": "B2 · Pepper restaurant",
+    "confidence": "interior",
+    "evidence": "CU identifies Pepper as a hospitality training restaurant. The entrance to Hotel Management is visible on the B2 north wall in 15. This links the department, but the photograph gives no room number or floor. B2 remains a candidate.",
+    "sources": ["https://www.cuchd.in/uithm/hospitality/bsc-hhm-labs.php","https://iviewd.com/cu2/?startscene=15"],
+    "anchor": [
+      283,
+      -15
+    ]
+  },
+  {
+    "id": 70,
+    "block": "C blocks · Pedestrian underpass",
+    "confidence": "approximate",
+    "pose": [191.08,-2.74,309.21,151.5,0,0],
+    "sources": ["https://www.openstreetmap.org/way/1590616681","https://www.openstreetmap.org/way/1590616682","https://www.openstreetmap.org/way/1590616680"],
+    "evidence": "The mapped tunnel passes beneath the diagonal road between the C blocks and hostels. The staircase rises towards the two white blocks, with a red and white block sign above the landing. This points to the northern mouth. The exact camera position below ground is uncertain."
+  },
+  {
+    "id": 71,
+    "block": "C1 · Food Republic area",
+    "confidence": "interior",
+    "anchor": [306,183],
+    "sources": ["https://iviewd.com/cu2/?startscene=21","https://blog.cuchd.in/2026/07/best-eating-spots-chandigarh-university.html?m=0"],
+    "evidence": "The university puts Domino’s inside Food Republic. View 21 shows the outlet on the north side of C1. The indoor tea counters and seating in this view suggest a food court, but they do not establish which room. The Food Republic attribution is provisional."
+  },
+  {
+    "id": 75,
+    "block": "Sports pavilion · Badminton hall",
+    "confidence": "interior",
+    "anchor": [-476,22],
+    "sources": ["https://www.cuchd.in/usb/business-management/brochure/sar_mba.pdf#page=706"],
+    "evidence": "The university report on page 706 places a badminton court beside the sports track at 30.768801° N, 76.568023° E. The court paint differs from the tour. The marker follows the report photograph, so the tour camera can be several metres away."
+  },
+  {
+    "id": 76,
+    "block": "Sports pavilion · Boxing and martial arts hall",
+    "confidence": "interior",
+    "anchor": [-485,-21],
+    "sources": ["https://www.cuchd.in/usb/business-management/brochure/sar_mba.pdf#page=706"],
+    "evidence": "The ring, red bags, window bays and steel roof match the gym in the university report, page 706. Its photograph is tagged 30.76919° N, 76.567928° E in the northern part of the sports pavilion. The marker follows that photograph."
+  }
+]
