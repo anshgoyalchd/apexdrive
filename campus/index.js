@@ -1,6 +1,6 @@
 import {lens} from '../lens.js'
-import {createRenderer} from '../graphics.js'
-import {pauseMenu,performanceDisplay} from '../menu.js'
+import {resizeView,createRenderer} from '../graphics.js'
+import {pauseMenu,performanceDisplay,volumeControls} from '../menu.js'
 import {controlGuide} from '../guide.js'
 import * as T from 'three'
 import {prefs,settings} from '../preferences.js'
@@ -16,8 +16,8 @@ import {makeBike} from './bike.js'
 import {rider,stepBike,CAMPUS_KMH} from './ride.js'
 import {skidMarks,tireSmoke} from '../effects.js'
 import {el,tachometer,toast} from '../hud.js'
-import {audio,DEFAULT_VOLUME} from '../sound.js'
-import {profiles,FrameBudget,pixelRatio} from '../quality.js'
+import {audio} from '../sound.js'
+import {FrameBudget} from '../quality.js'
 import {clamp,wrap} from '../physics.js'
 import {comparison} from './comparison.js'
 import {fronts,blockStart} from './matches.js'
@@ -64,8 +64,6 @@ function campusMap(layout,travel){
     const q=layout.spawn(i)
     const button=document.createElement('button')
     button.innerHTML='<b>'+(i+1)+'</b>'+q.name+(q.name==='Parking'?' · Drift':'')
-    if(q.name==='Parking')button.classList.add('parking')
-    if(q.name.startsWith('Underpass'))button.classList.add('passage')
     button.onclick=()=>travel(i);el('locations').append(button)
     const x=480+(q.x+28)*.555,y=400+(q.z-45)*.555
     return {x,y,anchorX:x,anchorY:y}
@@ -235,33 +233,14 @@ export async function campusRide(){
   let puffs=false
   const keys=new Set(),sfx=audio(undefined,'twin')
   let locationIndex=0,p=rider(layout.spawn(0)),cam=0,yaw=p.yaw,paused=false
-  let quality=prefs,level=DEFAULT_VOLUME,lastVolume=DEFAULT_VOLUME
-  try{
-
-    level=Number(localStorage.getItem('apex.volume')??DEFAULT_VOLUME)
-  }catch{}
-  let budget=new FrameBudget(quality)
+  const sound=volumeControls(sfx)
+  const quality=prefs,budget=new FrameBudget(quality)
   function resize(){
     redraw=true
-    camera.aspect=innerWidth/innerHeight
-    renderer.setDrawingBufferSize(innerWidth,innerHeight,pixelRatio(quality,innerWidth,innerHeight,devicePixelRatio,budget.scale))
-    camera.updateProjectionMatrix()
-    el('quality').querySelector('b').textContent=quality.label+' · '+budget.cap+' fps'
+    resizeView(renderer,camera,budget)
   }
-  function volume(n){
-    level=n;el('volume').value=n;el('volumeValue').textContent=n+'%'
-    el('sound').classList.toggle('off',!n);sfx.setVolume(n)
-    if(n)lastVolume=n
-    else sfx.sleep()
-  }
-  volume(level);resize();addEventListener('resize',resize)
-  el('volume').oninput=()=>{
-    volume(el('volume').valueAsNumber)
-    try{localStorage.setItem('apex.volume',level)}catch{}
-  }
-  el('sound').onclick=()=>{volume(level?0:lastVolume);if(level)sfx.start()}
-
-  el('fullscreen').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()
+  resize()
+  addEventListener('resize',resize)
   const map=campusMap(layout,travel)
   const compare=comparison(el('photoMatch'),renderer,matched=>{
     crowd.group.visible=false
@@ -304,7 +283,7 @@ export async function campusRide(){
     paused=value;keys.clear();showMenu(value)
     document.querySelectorAll('#touch .active').forEach(b=>b.classList.remove('active'))
     if(value){map.overview(p);sfx.sleep()}
-    else if(level)sfx.start()
+    else if(sound.enabled)sfx.start()
     budget.reset();redraw=true
   }
   function travel(i){
@@ -338,7 +317,7 @@ export async function campusRide(){
     if(e.code==='KeyQ'||e.code==='KeyE')recenter()
     if(e.code==='KeyC')el('camera').click()
     if(e.code==='KeyM')el('sound').click()
-    if(level)sfx.start()
+    if(sound.enabled)sfx.start()
     keys.add(e.code)
   })
   addEventListener('keyup',e=>{
@@ -351,7 +330,7 @@ export async function campusRide(){
   el('view').addEventListener('webglcontextlost',()=>{keys.clear();sfx.sleep()})
   for(const b of document.querySelectorAll('#touch [data-key]')){
     b.onpointerdown=e=>{
-      if(level)sfx.start()
+      if(sound.enabled)sfx.start()
       b.setPointerCapture(e.pointerId);keys.add(b.dataset.key);b.classList.add('active')
     }
     b.onlostpointercapture=()=>{keys.delete(b.dataset.key);b.classList.remove('active')}
@@ -380,7 +359,7 @@ export async function campusRide(){
     if(!budget.due(now,active)&&!redraw)return
     const elapsed=(now-shown)/1000;shown=now
     if(active&&budget.sample(elapsed))resize()
-    if(level)sfx.update(p,true,input.gas&&!input.brake&&(!input.stop||p.drift>.08))
+    if(sound.enabled)sfx.update(p,true,input.gas&&!input.brake&&(!input.stop||p.drift>.08))
     const follow=cam===1?p.yaw:p.course+.24*p.driftAngle
     yaw+=wrap(follow-yaw)*(cam===1?1:1-Math.exp(-9*elapsed))
     const v=Math.max(0,p.speed),helmet=cam===1
@@ -410,7 +389,7 @@ export async function campusRide(){
     camera.updateProjectionMatrix()
     const frameTime=Math.min(.15,elapsed)
     const visible=crowd.update(p,camera,quality,frameTime)
-    if(level)sfx.spatial(p,camera,crowd.people,true)
+    if(sound.enabled)sfx.spatial(p,camera,crowd.people,true)
     const movingGate=checkpoint(p,frameTime)
     const moving=active||visible>0||movingGate||prefs.light==='Cycle'||prefs.weather!=='Clear'||air.rain.value>.001
     if(!moving&&!redraw&&!wasMoving)return

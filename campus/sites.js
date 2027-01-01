@@ -98,7 +98,7 @@ export function keepClear(x,z){
   if(u> -42&&u<39&&v> -2&&v<32)return true
   return (x> -94&&x< -35&&z> -108&&z< -68)||(x> -327&&x< -288&&z> -284&&z< -248)
 }
-export function atReception(x,z){
+function atReception(x,z){
   if(x<440||x>580||z< -338||z> -250)return false
   const [u,v]=within(x,z,510.2,-287.37,-.18)
   return Math.abs(u)<58&&v> -3&&v<20||Math.abs(u)<14&&v> -46&&v< -27

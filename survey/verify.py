@@ -1,4 +1,5 @@
 """Check source imagery, matching, triangulation and game output together."""
+import itertools
 from solve import *
 from collections import Counter
 

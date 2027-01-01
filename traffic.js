@@ -2,7 +2,7 @@ import {BLOCK as S,advanceTraffic,slideTraffic,grid,random,clamp,wrap} from './p
 import * as T from 'three'
 import {commuter} from './car.js'
 import {trafficDamage} from './damage.js'
-export const signal=(time,horizontal)=>((time+(horizontal?12:0))%24)<10
+const signal=(time,horizontal)=>((time+(horizontal?12:0))%24)<10
 
 export function traffic(scene){
   const rand=random(757)

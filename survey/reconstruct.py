@@ -4,6 +4,7 @@ The input polygons identify corresponding pieces of masonry, not point
 measurements. Require texture agreement in both directions and intersect
 the original spherical bearings before accepting any feature.
 """
+import itertools
 from solve import *
 from collections import Counter
 

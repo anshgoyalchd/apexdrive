@@ -47,7 +47,7 @@ const shadowMat=new T.MeshBasicMaterial({transparent:true,depthWrite:false,map:t
     ctx.beginPath();ctx.ellipse(x,y,11,18,0,0,2*Math.PI);ctx.fill()
   }
 })})
-export function shadow(group) {
+function shadow(group) {
   const m=mesh(group,new T.PlaneGeometry(3.05,5.8),shadowMat,0,.022,0)
   m.rotation.x=-Math.PI/2
 }
@@ -56,7 +56,7 @@ const glowTex=texture(128,128,(ctx)=>{
   grad.addColorStop(0,'#fff');grad.addColorStop(.25,'#ffffff66');grad.addColorStop(1,'#ffffff00')
   ctx.fillStyle=grad;ctx.fillRect(0,0,128,128)
 })
-export function halo(parent,x,y,z,w,h,color,opacity) {
+function halo(parent,x,y,z,w,h,color,opacity) {
   const m=new T.Sprite(new T.SpriteMaterial({map:glowTex,color,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity}))
   m.position.set(x,y,z);m.scale.set(w,h,1);parent.add(m)
   return m.material

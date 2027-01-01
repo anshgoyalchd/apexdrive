@@ -40,7 +40,7 @@ function barricade(layout,kit,x,z,yaw,board=false){
 }
 
 // Open from either side. A raised arm stays up until the bike is clear.
-export function gateLift(p,side,old,dt){
+function gateLift(p,side,old,dt){
   const [u,back]=within(p.x,p.z,...gate(0,-7.35),-gateYaw)
   const distance=Math.abs(back)
   const incoming=side*u>-.3&&side*u<11

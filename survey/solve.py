@@ -8,7 +8,6 @@ from cubes import *
 from scipy.optimize import least_squares
 from math import radians, sin, cos
 from functools import lru_cache
-import itertools
 
 # Camera seeds are approximate, not coordinates from the tour provider.
 # Pose parameters: x, height, z, heading, downward pitch, roll (degrees).

@@ -1,6 +1,6 @@
 """Cross-station RootSIFT matching. Never treat cube faces as independent cameras."""
 from cubes import *
-import itertools, time
+import time
 output=root/'matches'
 output.mkdir(exist_ok=True)
 def features(i):

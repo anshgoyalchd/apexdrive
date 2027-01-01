@@ -62,7 +62,7 @@ function* observedBays(lot,layout){
   }
 }
 
-export function plot(c,points,close=true){
+function plot(c,points,close=true){
   c.beginPath()
   for(const [x,z] of points)c.lineTo(x,z)
   if(close)c.closePath()
@@ -75,7 +75,7 @@ function ellipse(c,x,z,w,d,color,border,width){
   if(color)fill(c,color)
   if(border)line(c,border,width)
 }
-export const zoneColor={parking:'#556971',water:'#3aacc8',park:'#497962',theatre:'#cd8a65',hospital:'#81b0bf',
+const zoneColor={parking:'#556971',water:'#3aacc8',park:'#497962',theatre:'#cd8a65',hospital:'#81b0bf',
   volleyball:'#bd9377',basketball:'#eb775e',baseball:'#729269',water_tower:'#b1b5b0',recreation_ground:'#4f8c64'}
 export function drawZones(c,atlas=false,layout){
   // Large lawns under the courts, pool, parking etc. that occupy them.

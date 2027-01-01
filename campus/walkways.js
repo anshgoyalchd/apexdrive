@@ -33,7 +33,7 @@ const crossings=[
 ]
 
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
-export function segment(a,b,extra={}){
+function segment(a,b,extra={}){
   const length=distance(a,b),dx=(b.x-a.x)/length,dz=(b.z-a.z)/length
   return {a,b,x:a.x,z:a.z,length,dx,dz,yaw:Math.atan2(dx,dz),traffic:new Set(),...extra}
 }

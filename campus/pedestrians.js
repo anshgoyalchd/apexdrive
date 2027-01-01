@@ -159,7 +159,7 @@ export function population(layout,network=walkingNetwork(layout),seed=3917){
 
 // Closest distance between the bike's predicted travel and the pedestrian's
 // time on the crossing. Ignore riders already going away or below the street.
-export function crossingRisk(a,p,speed){
+function crossingRisk(a,p,speed){
   if(p.passage)return false
   const {dx,dz,length}=a.path,x=p.x-a.x,z=p.z-a.z
   if(Math.abs(p.speed)<.35)return Math.hypot(x,z)<1.6

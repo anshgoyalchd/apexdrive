@@ -1,7 +1,7 @@
 """Recover calibrated 90 degree cube faces from local panorama tile exports.
 Run from the project root. This script only reads already captured assets.
 """
-import json, re, sys, shutil
+import json, re, sys
 from pathlib import Path
 root=Path(__file__).resolve().parent.parent/'.survey'
 sys.path.insert(0,str(root/'lib'))

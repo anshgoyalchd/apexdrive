@@ -1,6 +1,6 @@
 # Campus photo sources
 
-The [Chandigarh University 360° tour on iViewD](https://iviewd.com/cu2/) supplied the 17 original JPEG tiles below. The game now uses the Gate 1 panel from the higher resolution sheet instead of the original tower crop. [The materials module](../materials.js) samples the other tiles for repeating surfaces.
+The [Chandigarh University 360° tour on iViewD](https://iviewd.com/cu2/) supplied the 16 JPEG tiles below. [The materials module](../materials.js) samples these for repeating surfaces. Gate 1 uses the higher resolution panel in `survey.jpg`.
 
 The new `survey.jpg` sheet packs 21 perspective-corrected areas from the tour. [The reconstruction script](../../survey/reconstruct.py) lists each scene, face and source quadrilateral. These include the gate, entrances, roofs, mural, signs, sports stand and windows. [Reconstruction notes](../../survey/README.md) describe which dimensions the photographs support.
 
@@ -17,7 +17,6 @@ The other sheets use the same captured faces and their available zoom tiles. Eac
 
 | Local file | Panorama | Tile within the panorama | Material |
 | --- | --- | --- | --- |
-| tower.jpg | Main Gate | f/l2/2/l2_f_2_2.jpg | Gate 1 lettering and crest |
 | asphalt.jpg | Main Gate | d/l1/1/l1_d_1_1.jpg | Asphalt aggregate |
 | a1.jpg | Inside Campus | f/l3/3/l3_f_3_5.jpg | Red and white A1 window bays, gate masonry |
 | screen.jpg | Inside Campus | f/l3/3/l3_f_3_3.jpg | Perforated brick screens |

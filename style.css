@@ -116,18 +116,14 @@ h1,.guide h2{font:italic 900 clamp(38px,5vw,64px)/1 "Segoe UI",Arial,sans-serif;
 .guideHead{justify-content:space-between}
 .guide h2{font:700 26px/1.2 "Segoe UI",sans-serif;margin:0;letter-spacing:-.03em;text-transform:none}
 #controls,#options,#destinations{gap:20px}
-#controls #demo{margin-top:4px}
 #controls #keyTiles button{min-height:54px}
-#controls #demoKeys{transform:none}
-#controls #demoKeys.pressed{transform:translateY(3px)}
-#controls #demo{background:#212c3a}
 #destinations .mapLayout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(245px,1fr);gap:16px;align-items:center;flex:1}
-#destinations #overview{max-height:none;aspect-ratio:1.2;outline:1px solid #ffffff17}
-#destinations #locations{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-#destinations #locations button{min-height:45px;text-align:left;background:#ffffff04;border:1px solid #ffffff10;padding:6px;font-size:12px;line-height:1.25;gap:6px}
+#destinations #overview{width:100%;object-fit:contain;background:#1d2a37;border-radius:12px;cursor:pointer;aspect-ratio:1.2;outline:1px solid #ffffff17}
+#destinations #locations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#destinations #locations button{justify-content:flex-start;min-height:45px;text-align:left;background:#ffffff04;border:1px solid #ffffff10;padding:6px;font-size:12px;line-height:1.25;gap:6px}
 #destinations #locations b{min-width:21px;font-variant-numeric:tabular-nums;text-align:center;color:#ffab73}
 #destinations #locations .here,#destinations #locations .pointed,#destinations #locations button:hover{border-color:#ff904996;background:#ff863519}
-#destinations .campusSources{justify-content:space-between;border-top:1px solid #ffffff18;padding-top:15px}
+#destinations .campusSources{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid #ffffff18;padding-top:15px}
 #destinations a{text-decoration:none;font-size:12px}
 #destinations a:hover{text-decoration:underline}
 #monitor{position:fixed;top:clamp(73px,12vh,123px);right:var(--edge);padding:11px 14px;border-radius:9px;border:1px solid #ffffff29;background:#0b121deb;color:#dce5f1;white-space:pre;pointer-events:none;font:12px/1.55 Consolas,monospace}
@@ -164,9 +160,9 @@ h1,.guide h2{font:italic 900 clamp(38px,5vw,64px)/1 "Segoe UI",Arial,sans-serif;
 #keyTiles kbd{background:#131b28;border:1px solid #526176;border-bottom-width:3px;min-width:50px;line-height:24px}
 #keyTiles button[aria-pressed=true]{background:#ef752215;border-color:#fa893baf}
 #keyTiles button[aria-pressed=true] kbd{color:#ffaf71;border-color:#f79457}
-#demo{margin-top:auto;background:repeating-linear-gradient(-55deg,#ffffff04 0 1px,transparent 1px 10px),linear-gradient(110deg,#293648,#1b2432);border-radius:12px;padding:16px;gap:18px;min-height:96px}
-#demoKeys{flex-shrink:0;min-width:65px;text-align:center;border:1px solid #ffb57d;border-bottom:5px solid #bb511e;border-radius:10px;background:#ff893e;padding:13px 9px;color:#22160e;font:bold 18px Arial;box-shadow:0 5px 12px #0005;transform:skew(-6deg)}
-#demoKeys.pressed{transform:translateY(4px) skew(-6deg);border-bottom-width:1px;background:#ffc990}
+#demo{margin-top:4px;background:#212c3a;border-radius:12px;padding:16px;gap:18px;min-height:96px}
+#demoKeys{flex-shrink:0;min-width:65px;text-align:center;border:1px solid #ffb57d;border-bottom:5px solid #bb511e;border-radius:10px;background:#ff893e;padding:13px 9px;color:#22160e;font:bold 18px Arial;box-shadow:0 5px 12px #0005}
+#demoKeys.pressed{transform:translateY(3px);border-bottom-width:1px;background:#ffc990}
 #demoTitle{font-weight:750;margin-bottom:4px}
 #flash,#wreck{position:fixed;inset:0}
 #flash{pointer-events:none;opacity:0;background:#fff1c2}
@@ -200,7 +196,7 @@ h1,.guide h2{font:italic 900 clamp(38px,5vw,64px)/1 "Segoe UI",Arial,sans-serif;
 #touch button[data-key="Space"]{margin-left:auto}
 #touch button:last-child{background:#fa6417c7}
 .touchHelp{display:block}
-#starter span:first-child,.keyboardHelp{display:none}
+#starter span:first-child{display:none}
 #shifter{display:grid;position:absolute;grid-template-columns:repeat(4,clamp(39px,9vw,56px));gap:5px;bottom:calc(26px + min(13vw,63px));left:50%;transform:translateX(-50%);padding:6px;background:#0c1422bd;border-radius:14px}
 #shifter button{height:clamp(37px,8vw,50px);font-weight:800}
 #shifter button:nth-child(4){grid-area:1/4/3/5;height:100%;color:var(--accent)}
@@ -223,34 +219,19 @@ nav{gap:5px}nav button{width:36px}
 .campus #view{cursor:grab;touch-action:none}
 .campus #view:active{cursor:grabbing}
 .campus .mapCredit{position:absolute;left:var(--edge);bottom:6px;color:#fff;background:#111b25ae;border-radius:3px;font-size:10px;padding:2px 5px;text-decoration:none}
-.campus #overview{width:100%;max-height:43vh;object-fit:contain;background:#1d2a37;border-radius:12px;cursor:pointer}
 .campus .guide a{font-size:11px;color:#c6d8dc;text-align:center}
-#locations{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-#locations button{padding:10px 4px;gap:6px;font-size:clamp(11px,1.36vw,13px);min-height:36px;justify-content:flex-start;padding-left:10px}
-#locations button.here{border-color:#ffa25d;background:#ff83451f}
 .campus .guide{gap:12px}
 .campus #nearbyTour{color:#ffc089}
-@media(max-width:470px){#locations{grid-template-columns:repeat(2,1fr)}#locations button{font-size:12px}}
-#locations b{color:#ff9a59}
-#locations button.parking{border-color:#f5834266;background:#f5834212}
-#locations button.parking:hover{background:#f5834238}
-#locations button.passage{border-color:#6ce6da66;background:#6ce6da10}
-#locations button.passage b{color:#6ce6da}
-#locations button.passage:hover{background:#6ce6da24}
-.campusSources{display:flex;justify-content:space-evenly;gap:8px;flex-wrap:wrap}
 @media(min-width:651px) and (pointer:fine){.campus #tips span:nth-last-child(2){display:flex}}
-.bikeKeys{margin-top:13px;line-height:2.2}
 #campusLimit{position:absolute;left:73%;top:68%;display:grid;place-items:center;width:14%;aspect-ratio:1;border:1.4cqw solid #c52c21;border-radius:50%;background:#fffcf4;color:#171b21;font:900 6.6cqw/1 Arial;letter-spacing:-.06em;text-shadow:none;box-shadow:0 2px 7px #0004}
 #campusLimit.governed{border-color:#ff3821;box-shadow:0 0 14px #ff652cc7}
 @media(pointer:coarse),(max-width:650px){
 .switchMap{padding:6px 8px;gap:6px;font-size:11px;margin-top:7px}
 .switchMap svg{height:14px}
 .campus .mapCredit{bottom:1px;font-size:8px;padding:1px}
-.campus #overview{max-height:none}
 }
-@media(max-height:490px){.campus .menu{max-height:95dvh}.campus .guide{gap:8px}.campus #overview{max-height:none}}
+@media(max-height:490px){.campus .menu{max-height:95dvh}.campus .guide{gap:8px}}
 
-.campusSources{align-items:center}
 #photoMatch{border-color:#ff934e9e;background:#ff83361a;color:#ffb477;font-size:12px;padding:6px 10px;border-radius:7px}
 #photoMatch:hover{background:#fc8232;color:white}
 body:has(#tourCompare[open]) :is(#overlay,#hud,#vignette){visibility:hidden}

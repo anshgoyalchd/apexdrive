@@ -1,6 +1,6 @@
 import {lens} from './lens.js'
-import {createRenderer,graphicsFailure} from './graphics.js'
-import {pauseMenu,performanceDisplay} from './menu.js'
+import {resizeView,createRenderer,graphicsFailure} from './graphics.js'
+import {pauseMenu,performanceDisplay,volumeControls} from './menu.js'
 import * as T from 'three'
 import {prefs,settings} from './preferences.js'
 import {air,atmosphere} from './atmosphere.js'
@@ -10,10 +10,10 @@ import {sportsCar,mesh} from './car.js'
 import {city} from './city.js'
 import {traffic} from './traffic.js'
 import {drawHUD,el,toast} from './hud.js'
-import {audio,DEFAULT_VOLUME} from './sound.js'
+import {audio} from './sound.js'
 import {bodyReflections,skidMarks,tireSmoke} from './effects.js'
 import {parkingGuides,rearCamera,impactShake} from './camera.js'
-import {profiles,FrameBudget,pixelRatio} from './quality.js'
+import {FrameBudget} from './quality.js'
 import {wreckEffects,BLAST,RESULT,RESTART,countdown} from './wreck.js'
 import {controlGuide} from './guide.js'
 import {campusRide} from './campus/index.js'
@@ -31,16 +31,10 @@ async function boot(){
   renderer.shadowMap.type=T.PCFSoftShadowMap
   renderer.shadowMap.autoUpdate=false
   const profile=prefs
-  let budget=new FrameBudget(profile)
+  const budget=new FrameBudget(profile)
   let resizePending=true
-  function qualityLabel(){
-    el('quality').querySelector('b').textContent=profile.label+' · '+budget.cap+' fps'
-  }
   function resize(){
-    qualityLabel()
-    camera.aspect=innerWidth/innerHeight
-    camera.updateProjectionMatrix()
-    renderer.setDrawingBufferSize(innerWidth,innerHeight,pixelRatio(profile,innerWidth,innerHeight,devicePixelRatio,budget.scale))
+    resizeView(renderer,camera,budget)
     resizePending=false
   }
   resize()
@@ -66,7 +60,7 @@ async function boot(){
     car.setDamageEnabled(damageEnabled)
     return car
   }
-  let p=createCar(),clock=0,camYaw=0,cam=0,speedZoom=0,paused=false,muted=false,driving=false
+  let p=createCar(),clock=0,camYaw=0,cam=0,speedZoom=0,paused=false,driving=false
   let inspecting=false,clearance=0,reverseOverhead=false
   let race=false,elapsed=0,best=0,stage=0,peak=0
   try{best=Number(localStorage.getItem('apex.best'))||0}catch{}
@@ -99,29 +93,7 @@ async function boot(){
     return {gas:has('KeyW','ArrowUp'),back:has('KeyS','ArrowDown'),hand:held.has('Space'),clutch:pedal(),
       turn:Number(has('KeyD','ArrowRight'))-Number(has('KeyA','ArrowLeft'))}
   }
-  const volume=el('volume')
-  let lastVolume=DEFAULT_VOLUME
-  function applyVolume(value){
-    if(value>0)lastVolume=value
-    volume.value=String(value)
-    el('volumeValue').textContent=value+'%'
-    muted=value===0
-    el('sound').classList.toggle('off',muted)
-    sfx.setVolume(value)
-  }
-  let savedVolume
-  try{savedVolume=localStorage.getItem('apex.volume')}catch{}
-  applyVolume(/^([0-9]{1,2}|100)$/.test(savedVolume)?Number(savedVolume):DEFAULT_VOLUME)
-  volume.oninput=()=>{
-    applyVolume(volume.valueAsNumber)
-    try{localStorage.setItem('apex.volume',volume.value)}catch{}
-  }
-  function sound(){
-    applyVolume(muted?lastVolume:0)
-    if(muted)sfx.sleep()
-    else sfx.start()
-    toast(muted?'Sound off':'Sound on')
-  }
+  const sound=volumeControls(sfx,toast)
   function view(){
     if(p.gear<0){
       reverseOverhead=!reverseOverhead
@@ -150,13 +122,13 @@ async function boot(){
     el('best').textContent=best?'Best sprint   ·   '+best.toFixed(2)+' s':''
     el('sprint').textContent=race?'End sprint and free roam':'Start checkpoint sprint'
     el('reset').textContent=race?'Restart sprint':'Repair and reset car'
-    sfx.update(p,!muted&&!paused,false)
+    sfx.update(p,sound.enabled&&!paused,false)
     if(paused){
       guide.open(p.box.manual)
       cancelAnimationFrame(frameId)
       sfx.sleep()
     }else if(resume){
-      if(!muted)sfx.start()
+      if(sound.enabled)sfx.start()
       budget.reset()
       lastRender=last=performance.now()
       frameId=requestAnimationFrame(frame)
@@ -194,7 +166,6 @@ async function boot(){
   el('camera').onclick=view
   el('inspect').onclick=inspect
   el('pause').onclick=()=>pause(true)
-  el('sound').onclick=sound
   el('reset').onclick=reset
   const damageToggle=el('damageToggle')
   function damageLabel(){
@@ -216,20 +187,16 @@ async function boot(){
     guide.open(p.box.manual)
   }
 
-  el('fullscreen').onclick=async()=>{
-    try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
-    catch{el('fullscreen').textContent='Fullscreen unavailable'}
-  }
   el('sprint').onclick=()=>{
     race=!race;peak=0;p=createCar(undefined,undefined,0,p.box.manual)
     if(!race)ai.reset(p)
     el('mode').textContent=race?'SPRINT':'FREE ROAM'
     reset()
   }
-  addEventListener('pointerdown',()=>{if(!paused&&!muted)sfx.start()})
+  addEventListener('pointerdown',()=>{if(!paused&&sound.enabled)sfx.start()})
   addEventListener('keydown',e=>{
     if(e.ctrlKey||e.altKey||e.metaKey)return
-    if(paused && (e.target===volume&&e.code.startsWith('Arrow')||e.code==='Space'&&e.target.closest?.('button')||
+    if(paused && (e.target===el('volume')&&e.code.startsWith('Arrow')||e.code==='Space'&&e.target.closest?.('button')||
       e.target===el('monitorDetail')&&e.code!=='Escape'))return
     if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault()
     if(e.repeat)return
@@ -239,9 +206,9 @@ async function boot(){
     }
     if(e.code==='Escape'||e.code==='KeyP'){pause(!paused);return}
     if(paused){if(!el('controls').hidden)guide.key(e.code,true);return}
-    if(!muted)sfx.start()
+    if(sound.enabled)sfx.start()
     press(e.code)
-    if(e.code==='KeyM')sound()
+    if(e.code==='KeyM')el('sound').click()
     if(e.code==='KeyC')view()
     if(e.code==='KeyV')inspect()
     if(e.code==='KeyR')reset()
@@ -256,7 +223,7 @@ async function boot(){
     if(wreck!==null){
       last=performance.now()
       if(document.hidden)sfx.sleep()
-      else if(!muted)sfx.start()
+      else if(sound.enabled)sfx.start()
     }else if(document.hidden&&!paused)pause(true)
   })
   for(const b of document.querySelectorAll('[data-key]')){
@@ -378,7 +345,7 @@ async function boot(){
     const refreshShadow=world(p,profile)
     climate(p,dt)
     camera.updateMatrixWorld()
-    if(!muted)sfx.spatial(p,camera,ai.cars)
+    if(sound.enabled)sfx.spatial(p,camera,ai.cars)
     guides(p)
     if(wreck===null)reflect(p,profile,clock,cam===2||p.gear<0)
     renderer.shadowMap.needsUpdate=refreshShadow||prefs.light==='Cycle'||prefs.light!=='Original'
@@ -409,7 +376,7 @@ async function boot(){
         el('timerBar').style.transform='scaleX('+Math.min(1,(RESTART-wreck)/10)+')'
         if(budget.due(now,wreck<RESULT) || resizePending){
           if(resizePending)resize()
-          if(!muted)sfx.update(p,true,false,wreck)
+          if(sound.enabled)sfx.update(p,true,false,wreck)
           render(dt)
         }
         frameId=requestAnimationFrame(frame)
@@ -429,7 +396,7 @@ async function boot(){
       if(active && budget.sample(elapsed))resizePending=true
       if(resizePending)resize()
       const gas=!p.box.manual && p.gear<0 ? keys.back : keys.gas
-      if(!muted)sfx.update(p,true,gas && (!p.brake || p.box.clutch>=.72))
+      if(sound.enabled)sfx.update(p,true,gas && (!p.brake || p.box.clutch>=.72))
       render(Math.min(.12,elapsed))
     }
     frameId=requestAnimationFrame(frame)

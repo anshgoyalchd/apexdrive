@@ -1,5 +1,5 @@
 import {WebGLRenderer} from 'three'
-import {autoTier,powerHint} from './quality.js'
+import {autoTier,powerHint,pixelRatio} from './quality.js'
 import {prefs,chooseAutoTier} from './preferences.js'
 
 export function graphicsContext(canvas,options){
@@ -54,6 +54,15 @@ export function createRenderer(canvas){
   if(!post)prefs.aa=gl.getContextAttributes()?.antialias?'On':'Off'
   else if(prefs.automatic&&limited)prefs.aa='Off'
   return renderer
+}
+
+export function resizeView(renderer,camera,budget){
+  const {profile,cap,scale}=budget
+  const ratio=pixelRatio(profile,innerWidth,innerHeight,devicePixelRatio,scale)
+  camera.aspect=innerWidth/innerHeight
+  camera.updateProjectionMatrix()
+  renderer.setDrawingBufferSize(innerWidth,innerHeight,ratio)
+  document.querySelector('#quality b').textContent=profile.label+' · '+cap+' fps'
 }
 
 export function graphicsFailure(message){

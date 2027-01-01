@@ -1,6 +1,39 @@
 import {telemetry} from './telemetry.js'
+import {DEFAULT_VOLUME} from './sound.js'
 const el=id=>document.getElementById(id)
+// The slider is persistent. Muting is temporary and remembers the last level.
+export function volumeControls(sfx,notify){
+  const slider=el('volume'),button=el('sound')
+  let level=DEFAULT_VOLUME,lastVolume=DEFAULT_VOLUME
+  function apply(value){
+    level=value
+    if(level>0)lastVolume=level
+    slider.value=String(level)
+    el('volumeValue').textContent=level+'%'
+    button.classList.toggle('off',level===0)
+    sfx.setVolume(level)
+    if(!level)sfx.sleep()
+  }
+  let saved
+  try{saved=localStorage.getItem('apex.volume')}catch{}
+  apply(/^([0-9]{1,2}|100)$/.test(saved)?Number(saved):DEFAULT_VOLUME)
+  slider.oninput=()=>{
+    apply(slider.valueAsNumber)
+    try{localStorage.setItem('apex.volume',slider.value)}catch{}
+  }
+  button.onclick=()=>{
+    apply(level?0:lastVolume)
+    if(level)sfx.start()
+    notify?.(level?'Sound on':'Sound off')
+  }
+  return {get enabled(){return level>0}}
+}
+
 export function pauseMenu(campus){
+  el('fullscreen').onclick=async()=>{
+    try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+    catch{el('fullscreen').textContent='Fullscreen unavailable'}
+  }
   const overlay=el('overlay'),tabs=[...overlay.querySelectorAll('[data-panel]')]
   const first=campus?'destinations':'controls'
   tabs[0].hidden=!campus
